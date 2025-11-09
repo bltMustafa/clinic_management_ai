@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+  <!-- List View -->
+  <record id="view_clinic_appointment_list" model="ir.ui.view">
+    <field name="name">clinic.appointment.list</field>
+    <field name="model">clinic.appointment</field>
+    <field name="arch" type="xml">
+      <list string="Clinic Appointment" create="true" delete="true">
+        <field name="name" />
+        <field name="appointment_date" />
+        <field name="treatment_type" />
+        <field name="state" />
+        <field name="branch_id" />
+        <field name="patient_id" />
+        <field name="doctor_id" />
+      </list>
+    </field>
+  </record>
+
+  <!-- Form View -->
+  <record id="view_clinic_appointment_form" model="ir.ui.view">
+    <field name="name">clinic.appointment.form</field>
+    <field name="model">clinic.appointment</field>
+    <field name="arch" type="xml">
+      <form string="Appointment">
+        <header>
+          <field name="state" widget="statusbar"
+            statusbar_visible="scheduled,done,cancelled" />
+          <button name="action_mark_done"
+            string="Mark as Done"
+            type="object"
+            class="btn-secondary"
+            invisible="state != 'scheduled'" />
+
+          <button name="action_reset_to_scheduled"
+            string="Reset to Scheduled"
+            type="object"
+            class="btn-secondary"
+            invisible="state not in ['done', 'cancelled']" />
+          <button name="action_cancel"
+            string="Cancel"
+            type="object"
+            class="btn-danger"
+            confirm="Are you sure you want to cancel this appointment?"
+            invisible="state != 'scheduled'" />
+        </header>
+
+        <sheet>
+          <div class="oe_title">
+            <h2>
+              <field name="patient_id" class="oe_inline" placeholder="e.g. John Doe" />
+            </h2>
+          </div>
+
+          <group col="2">
+            <group string="Patient &amp; Schedule">
+              <field name="patient_id" options="{'no_create': True}" required="1" />
+              <field name="appointment_date" required="1" />
+            </group>
+
+            <group string="Doctor &amp; Branch">
+              <field name="doctor_id" options="{'no_create': True}" readonly="1" />
+              <field name="branch_id" options="{'no_create': True}" readonly="1" />
+              <field name="treatment_type" />
+            </group>
+          </group>
+
+
+          <notebook>
+            <page string="Notes">
+              <field name="notes" />
+            </page>
+          </notebook>
+        </sheet>
+
+        <div class="oe_chatter">
+          <chatter />
+        </div>
+      </form>
+    </field>
+  </record>
+
+
+  <!-- Search View -->
+  <record id="view_clinic_appointment_search" model="ir.ui.view">
+    <field name="name">clinic.appointment.search</field>
+    <field name="model">clinic.appointment</field>
+    <field name="arch" type="xml">
+      <search string="Search Appointments">
+        <field name="name" />
+        <field name="appointment_date" />
+        <field name="treatment_type" />
+        <field name="state" />
+        <field name="branch_id" />
+        <field name="patient_id" />
+        <field name="doctor_id" />
+      </search>
+    </field>
+  </record>
+
+
+  <!-- Action -->
+  <record id="action_clinic_appointment" model="ir.actions.act_window">
+    <field name="name">Clinic Appointment</field>
+    <field name="res_model">clinic.appointment</field>
+    <field name="view_mode">list,form,search</field>
+  </record>
+
+</odoo>

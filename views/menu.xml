@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <menuitem id="menu_clinic_root" name="Clinic Management" sequence="10" />
+  <menuitem id="menu_clinic_branch" name="Clinic Branch" parent="menu_clinic_root"
+    action="action_clinic_branch" groups="clinic_management_ai.group_clinic_branch_manager"
+    sequence="20" />
+  <menuitem id="menu_clinic_doctor" name="Clinic Doctor" parent="menu_clinic_root"
+    action="action_clinic_doctor"
+    groups="clinic_management_ai.group_clinic_branch_manager,clinic_management_ai.group_clinic_doctor"
+    sequence="30" />
+  <menuitem id="menu_clinic_patient" name="Clinic Patient" parent="menu_clinic_root"
+    action="action_clinic_patient"
+    groups="clinic_management_ai.group_clinic_branch_manager,clinic_management_ai.group_clinic_doctor"
+    sequence="35" />
+  <menuitem id="menu_clinic_appointment" name="Clinic Appointment" parent="menu_clinic_root"
+    action="action_clinic_appointment"
+    groups="clinic_management_ai.group_clinic_branch_manager,clinic_management_ai.group_clinic_doctor"
+    sequence="40" />
+</odoo>

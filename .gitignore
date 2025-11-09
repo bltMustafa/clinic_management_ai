@@ -1,0 +1,29 @@
+# Virtualenv & IDE
+.venv/
+.idea/
+.vscode/
+
+# Python cache
+__pycache__/
+**/__pycache__/
+*.py[cod]
+
+# Test cache
+.pytest_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+
+# Env vars
+.env
+
+# Odoo / Reports
+*.zip
+*.log
+*.pot
+*.mo
+*.po
+
+# Misc
+.DS_Store
+Thumbs.db

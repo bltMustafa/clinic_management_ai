@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+  <!-- List View -->
+  <record id="view_clinic_branch_list" model="ir.ui.view">
+    <field name="name">clinic.branch.list</field>
+    <field name="model">clinic.branch</field>
+    <field name="arch" type="xml">
+      <list string="Clinic Branch" create="true" delete="true">
+        <field name="name" />
+        <field name="city" />
+        <field name="phone_number" />
+        <field name="manager_id" required="1" />
+        <field name="doctor_count" />
+        <field name="patient_count" />
+        <field name="appointment_count" />
+      </list>
+    </field>
+  </record>
+
+  <!-- Form view -->
+  <record id="view_clinic_branch_form" model="ir.ui.view">
+    <field name="name">clinic.branch.form</field>
+    <field name="model">clinic.branch</field>
+    <field name="arch" type="xml">
+      <form string="Clinic Branch" class="o_form_readonly">
+        <header>
+          <button name="action_view_patients"
+            type="object"
+            class="oe_stat_button"
+            icon="fa-users"
+            string="Patients"
+            invisible="patient_count == 0"
+          >
+          </button>
+          <button name="action_view_appointments"
+            type="object"
+            class="oe_stat_button"
+            icon="fa-calendar"
+            string="Appointments"
+            invisible="appointment_count == 0"
+          >
+          </button>
+        </header>
+        <sheet>
+          <div class="oe_title">
+            <h1>
+              <field name="name" placeholder="Enter clinic name..." />
+            </h1>
+            <h4>
+              <field name="city" placeholder="Enter city name here..." />
+            </h4>
+          </div>
+          <group>
+            <group string="Contact Information">
+              <field name="phone_number" widget="phone" />
+              <field name="manager_id" />
+            </group>
+            <group string="Counts">
+              <field name="doctor_count" />
+              <field name="patient_count" />
+              <field name="appointment_count" />
+            </group>
+          </group>
+          <notebook>
+            <page string="Description">
+              <field name="description" placeholder="Enter description here..." />
+            </page>
+            <page string="Doctors">
+              <field name="doctor_ids" nolabel="1">
+                <list string="Doctors">
+                  <field name="name" />
+                  <field name="specialization" />
+                  <field name="phone" />
+                  <field name="email" />
+                  <field name="street" />
+                  <field name="city" />
+                </list>
+              </field>
+            </page>
+            <!-- TODO!: Maybe we can't use this page because we already have a button to view
+            patients -->
+            <page string="Patients">
+              <field name="patient_ids" nolabel="1">
+                <list string="Patients">
+                  <field name="name" />
+                  <field name="phone" />
+                  <field name="email" />
+                  <field name="doctor_id" />
+                </list>
+              </field>
+            </page>
+            <!-- TODO!: Maybe we can't use this page because we already have a button to view
+            appointments -->
+            <page string="Appointments">
+              <field name="appointment_ids" nolabel="1">
+                <list string="Appointments">
+                  <field name="patient_id" />
+                  <field name="appointment_date" />
+                  <field name="treatment_type" />
+                  <field name="state" />
+                </list>
+              </field>
+            </page>
+
+          </notebook>
+
+        </sheet>
+
+        <div class="oe_chatter">
+          <chatter />
+        </div>
+      </form>
+    </field>
+  </record>
+
+  <!-- Search View -->
+  <record id="view_clinic_branch_search" model="ir.ui.view">
+    <field name="name">clinic.branch.search</field>
+    <field name="model">clinic.branch</field>
+    <field name="arch" type="xml">
+      <search string="Search Branches">
+        <field name="name" />
+        <field name="city" />
+        <field name="manager_id" />
+      </search>
+    </field>
+  </record>
+
+
+  <!-- Action -->
+  <record id="action_clinic_branch" model="ir.actions.act_window">
+    <field name="name">Clinic Branch</field>
+    <field name="res_model">clinic.branch</field>
+    <field name="view_mode">list,form,search</field>
+  </record>
+
+</odoo>

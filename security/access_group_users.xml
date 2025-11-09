@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<odoo>
+<!--Clinic Branch Manager Group-->
+  <record id="group_clinic_branch_manager" model="res.groups">
+    <field name="name">Clinic Branch Manager</field>
+    <field name="category_id" ref="base.module_category_administration"/>
+    <field name="comment">Managers can view and edit all clinic branch records.</field>
+  </record>
+
+  <!-- Clinic Doctor Group -->
+  <record id="group_clinic_doctor" model="res.groups">
+    <field name="name">Clinic Doctor</field>
+    <field name="category_id" ref="base.module_category_administration"/>
+    <field name="comment">Doctors can view and edit their own clinic branch records.</field>
+  </record>
+
+  <!-- Clinic Secretary Group -->
+  <record id="group_clinic_secretary" model="res.groups">
+    <field name="name">Clinic Secretary</field>
+    <field name="category_id" ref="base.module_category_administration"/>
+    <field name="comment">Secretaries can view and edit their own clinic branch records.</field>
+  </record>
+</odoo>

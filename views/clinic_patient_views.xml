@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <!-- List View -->
+    <record id="view_clinic_patient_list" model="ir.ui.view">
+        <field name="name">clinic.patient.list</field>
+        <field name="model">clinic.patient</field>
+        <field name="arch" type="xml">
+            <list string="Clinic Patient" create="true" delete="true">
+                <field name="name" string="Patient Name" />
+                <field name="phone" />
+                <field name="branch_id" />
+                <field name="doctor_id" />
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_clinic_patient_form" model="ir.ui.view">
+        <field name="name">clinic.patient.form</field>
+        <field name="model">clinic.patient</field>
+        <field name="arch" type="xml">
+            <form string="Patient" class="o_form_readonly_background">
+                <sheet>
+                    <div class="oe_title">
+                        <h2>
+                            <field name="name" />
+                        </h2>
+                    </div>
+                    <group colspan="2" col="2">
+                        <group string="Contact Info">
+                            <field name="phone" widget="phone" />
+                            <field name="email" />
+                        </group>
+                        <group string="Clinic Info">
+                            <field name="doctor_id" />
+                            <field name="branch_id" readonly="1" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Notes &amp; History">
+                            <group>
+                                <field name="notes" />
+                                <field name="medical_history" />
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <chatter />
+                </div>
+            </form>
+        </field>
+    </record>
+
+
+    <!-- Search View -->
+    <record id="view_clinic_patient_search" model="ir.ui.view">
+        <field name="name">clinic.patient.search</field>
+        <field name="model">clinic.patient</field>
+        <field name="arch" type="xml">
+            <search string="Search Patients">
+                <field name="name" />
+                <field name="phone" />
+                <field name="email" />
+                <field name="branch_id" />
+                <field name="doctor_id" />
+            </search>
+        </field>
+    </record>
+
+
+    <!-- Action -->
+    <record id="action_clinic_patient" model="ir.actions.act_window">
+        <field name="name">Clinic Patient</field>
+        <field name="res_model">clinic.patient</field>
+        <field name="view_mode">list,form,search</field>
+    </record>
+
+
+</odoo>    

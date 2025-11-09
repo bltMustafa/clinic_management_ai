@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="res_config_settings_view_form_inherit_google_calendar" model="ir.ui.view">
+    <field name="name">res.config.settings.view.form.inherit.google.calendar</field>
+    <field name="model">res.config.settings</field>
+    <field name="priority">20</field>
+    <field name="inherit_id" ref="base.res_config_settings_view_form" />
+    <field name="arch" type="xml">
+      <xpath expr="//form" position="inside">
+        <app string="Google Calendar Integration"
+          name="clinic_management_ai"
+          data-key="clinic_management_ai"
+          groups="base.group_system">
+
+          <block title="Google Calendar API Configuration">
+            <setting id="google_calendar_client_id_setting"
+              help="Enter your Google OAuth 2.0 Client ID">
+              <field name="google_calendar_client_id" />
+            </setting>
+
+            <setting id="google_calendar_client_secret_setting"
+              help="Enter your Google OAuth 2.0 Client Secret">
+              <field name="google_calendar_client_secret" password="True" />
+            </setting>
+
+            <setting id="google_calendar_redirect_uri_setting"
+              help="Redirect URI auto-generated from your Odoo base URL.">
+              <field name="google_calendar_redirect_uri" readonly="1" />
+            </setting>
+
+            <div class="mt16">
+              <button name="action_connect_google_calendar"
+                string="Connect to Google Calendar"
+                type="object"
+                class="btn btn-primary" />
+            </div>
+          </block>
+        </app>
+      </xpath>
+    </field>
+  </record>
+</odoo>

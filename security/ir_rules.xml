@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <!-- Manager: Full Access -->
+  <record id="clinic_branch_manager_rule" model="ir.rule">
+    <field name="name">Clinic Manager - Full Access</field>
+    <field name="model_id" ref="clinic_management_ai.model_clinic_branch" />
+    <field name="groups" eval="[(4, ref('clinic_management_ai.group_clinic_branch_manager'))]" />
+    <field name="domain_force">[(1, '=', 1)]</field>
+    <field name="perm_read" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_create" eval="1" />
+    <field name="perm_unlink" eval="1" />
+  </record>
+
+  <!-- Doctor: Only Own Records -->
+  <record id="clinic_doctor_rule" model="ir.rule">
+    <field name="name">Clinic Doctor - Own Records Only</field>
+    <field name="model_id" ref="clinic_management_ai.model_clinic_branch" />
+    <field name="groups" eval="[(4, ref('clinic_management_ai.group_clinic_doctor'))]" />
+    <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    <field name="perm_read" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_create" eval="1" />
+    <field name="perm_unlink" eval="0" />
+  </record>
+
+  <!-- Secretary -->
+  <record id="clinic_secretary_rule" model="ir.rule">
+    <field name="name">Clinic Secretary - Own or Assigned Doctor’s Records</field>
+    <field name="model_id" ref="clinic_management_ai.model_clinic_branch" />
+    <field name="groups" eval="[(4, ref('clinic_management_ai.group_clinic_secretary'))]" />
+
+    <field name="domain_force">[
+      '|',
+      ('create_uid', '=', user.id),
+      ('doctor_id.user_id', '=', user.id)
+      ]</field>
+    <field name="domain_force">[('create_uid', '=', user.id)]</field>
+    <field name="perm_read" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_create" eval="1" />
+    <field name="perm_unlink" eval="0" />
+  </record>
+
+
+</odoo>

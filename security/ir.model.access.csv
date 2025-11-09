@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_clinic_branch_manager,access.clinic.branch.manager,model_clinic_branch,clinic_management_ai.group_clinic_branch_manager,1,1,1,1
+access_clinic_branch_doctor,access.clinic.branch.doctor,model_clinic_branch,clinic_management_ai.group_clinic_doctor,1,1,1,0
+access_clinic_branch_secretary,access.clinic.branch.secretary,model_clinic_branch,clinic_management_ai.group_clinic_secretary,1,1,1,0
+
+access_clinic_doctor_manager,access.clinic.doctor.manager,model_clinic_doctor,clinic_management_ai.group_clinic_branch_manager,1,1,1,1
+access_clinic_doctor_doctor,access.clinic.doctor.doctor,model_clinic_doctor,clinic_management_ai.group_clinic_doctor,1,1,1,0
+access_clinic_doctor_secretary,access.clinic.doctor.secretary,model_clinic_doctor,clinic_management_ai.group_clinic_secretary,1,1,1,0
+
+access_clinic_patient_user,access.clinic.patient.user,model_clinic_patient,,1,1,1,1
+access_clinic_appointment_user,access.clinic.appointment.user,model_clinic_appointment,,1,1,1,1
