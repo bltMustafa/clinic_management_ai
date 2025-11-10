@@ -102,11 +102,8 @@
                 </list>
               </field>
             </page>
-
           </notebook>
-
         </sheet>
-
         <div class="oe_chatter">
           <chatter />
         </div>

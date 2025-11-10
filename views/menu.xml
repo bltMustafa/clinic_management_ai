@@ -16,4 +16,10 @@
     action="action_clinic_appointment"
     groups="clinic_management_ai.group_clinic_branch_manager,clinic_management_ai.group_clinic_doctor"
     sequence="40" />
+  <menuitem id="menu_clinic_payment" name="Payments"
+    parent="menu_clinic_root"
+    action="action_clinic_payment"
+    groups="clinic_management_ai.group_clinic_branch_manager"
+    sequence="50" />
+
 </odoo>

@@ -5,7 +5,7 @@
     "category": "Operations/Inventory",
     "summary": "Clinic Management AI",
     "description": """ """,
-    "depends": ["base", "mail", "contacts", "base_setup"],
+    "depends": ["base", "mail", "contacts", "base_setup", "account"],
     "data": [
         "security/access_group_users.xml",
         "security/ir.model.access.csv",
@@ -16,6 +16,7 @@
         "views/clinic_patient_views.xml",
         "views/clinic_appointment_views.xml",
         "views/clinic_integration_settings.xml",
+        "views/clinic_payment_views.xml",
         "views/menu.xml",
     ],
     "installable": True,
