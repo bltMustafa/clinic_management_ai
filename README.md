@@ -2,8 +2,10 @@
 
 ## Overview
 
-`clinic_management_ai` is an Odoo 18.0 application designed to streamline daily operations for dental and clinical practices. The module centralizes doctor, patient, branch, and appointment data while providing smart automations such as calendar integration and rich reporting. Built on top of Odoo’s core models and mail framework, it complements existing CRM and Accounting flows without duplicating functionality.
+`clinic_management_ai` is an Odoo 18.0 module designed to simplify and automate the daily operations of dental and medical clinics.
+It centralizes the management of doctors, patients, branches, and appointments — while integrating with Google Calendar and generating automated reports.
 
+The module is built entirely on top of Odoo’s standard frameworks (base, mail, contacts) without relying on CRM or Accounting modules, ensuring lightweight deployment for independent clinics.
 ![Clinic Management dashboard](static/description/1.png)
 
 ![Appointment workflows](static/description/2.png)
@@ -60,7 +62,7 @@
 
 ## Installation & Upgrade
 
-1. Copy the module to your Odoo addons path (`/Users/mustafa/Desktop/odoo/18/custom/clinic_management_ai`).
+1. Copy the module to your Odoo addons path (`*/odoo/18/custom/clinic_management_ai`).
 2. Update the app list and install **Clinic Management AI** from the Apps menu.
 3. For code updates, restart Odoo and upgrade the module using `-u clinic_management_ai`.
 
