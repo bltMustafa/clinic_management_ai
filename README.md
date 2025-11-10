@@ -8,6 +8,8 @@
 
 ![Appointment workflows](static/description/2.png)
 
+![Appointment reports](static/description/3.png)
+
 ## Key Features
 
 - **Doctor Management**  
